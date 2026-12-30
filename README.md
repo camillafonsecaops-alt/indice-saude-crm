@@ -18,7 +18,7 @@ Na base de exemplo, com 160 negócios:
 
 ## Resultado na vida real
 
-Criei um indicador próprio de saúde de uso do CRM que foi aplicado a **6 times**, entre comercial e operações. Critérios, pesos e números desta página são outros, inventados para o exemplo.
+Criei um indicador próprio de saúde de uso do CRM que foi aplicado a **6 equipes**, entre comercial e operações. Critérios, pesos e números desta página são outros, inventados para o exemplo.
 
 ## Como a nota é formada
 
