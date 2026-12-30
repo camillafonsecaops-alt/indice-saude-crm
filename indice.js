@@ -52,4 +52,52 @@ function resumirPorTime(registros, hoje, pesos = PESOS) {
     .sort((a, b) => a.indice - b.indice);
 }
 
-module.exports = { PESOS, avaliarRegistro, resumirPorTime };
+// Quanto dinheiro está em negócios que a liderança não deveria usar para decidir.
+function valorEmRisco(registros, hoje, corte = 60) {
+  const total = registros.reduce((s, r) => s + Number(r.valor), 0);
+  const frageis = registros.filter((r) => avaliarRegistro(r, hoje).nota < corte);
+  const valor = frageis.reduce((s, r) => s + Number(r.valor), 0);
+  return { negocios: frageis.length, valor, participacao: total ? Math.round((valor / total) * 100) : 0 };
+}
+
+// Se um critério fosse corrigido em todos os registros, quantos pontos o índice subiria?
+function ganhoPorCriterio(registros, hoje, pesos = PESOS) {
+  return Object.keys(pesos).map((criterio) => {
+    const perdido = registros.reduce((s, r) => s + (1 - CRITERIOS[criterio](r, hoje)) * pesos[criterio], 0);
+    return { criterio, pontos: Math.round((perdido / registros.length) * 1000) / 10 };
+  }).sort((a, b) => b.pontos - a.pontos);
+}
+
+const ACOES = {
+  prazo: 'mover de etapa, renegociar a data ou encerrar',
+  evidencia: 'anexar gravação ou anotação da última conversa',
+  engajamento: 'fazer contato ou encerrar',
+  integridade: 'completar os campos obrigatórios',
+};
+
+// Fila de trabalho: primeiro o que tem mais valor e mais pontos perdidos, já com a ação.
+function filaDeCorrecao(registros, hoje, limite = 10) {
+  return registros.map((r) => {
+    const a = avaliarRegistro(r, hoje);
+    return { id: r.id, time: r.time, valor: Number(r.valor), nota: a.nota, acao: a.falhas.map((f) => ACOES[f]).join('; ') };
+  }).filter((r) => r.nota < 100)
+    .sort((a, b) => b.valor * (100 - b.nota) - a.valor * (100 - a.nota))
+    .slice(0, limite);
+}
+
+// O ranking depende dos pesos? Sorteia pesos ao redor dos atuais e conta quantas vezes o último lugar se mantém.
+function firmezaDoRanking(registros, hoje, { rodadas = 1000, variacao = 0.5, semente = 11 } = {}) {
+  let s = semente;
+  const sorteio = () => { s = (s * 1664525 + 1013904223) % 4294967296; return s / 4294967296; };
+  const ultimo = resumirPorTime(registros, hoje)[0].time;
+  let manteve = 0;
+  for (let i = 0; i < rodadas; i += 1) {
+    const novos = Object.fromEntries(Object.entries(PESOS).map(([k, p]) => [k, p * (1 + (sorteio() * 2 - 1) * variacao)]));
+    const total = Object.values(novos).reduce((a, b) => a + b, 0);
+    for (const k of Object.keys(novos)) novos[k] /= total;
+    if (resumirPorTime(registros, hoje, novos)[0].time === ultimo) manteve += 1;
+  }
+  return { ultimo, manteve: manteve / rodadas };
+}
+
+module.exports = { PESOS, avaliarRegistro, resumirPorTime, valorEmRisco, ganhoPorCriterio, filaDeCorrecao, firmezaDoRanking };
