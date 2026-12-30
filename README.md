@@ -1,6 +1,6 @@
 # Índice de saúde do CRM: o que corrigir primeiro e quanto dinheiro depende disso
 
-> Reconstrução com dados fictícios de um tipo de problema que resolvo. Não contém código, dados, números ou documentos de nenhuma empresa. Código escrito com apoio de IA a partir das regras e do método que aplico.
+> Reconstrução com dados fictícios de um tipo de problema que resolvo. O único dado real é o da seção "Resultado na vida real", sem identificar a empresa. Código escrito com apoio de IA a partir das regras e do método que aplico.
 
 ## Em um minuto
 
@@ -8,13 +8,17 @@ A liderança decide previsão e prioridade com o que está no CRM. O índice dá
 
 Na base de exemplo, com 160 negócios:
 
-- **R$ 344 mil, 14% do valor em aberto, está em negócios com nota abaixo de 60.** Eu não usaria esse valor em uma previsão sem revisar.
+- **R$ 344 mil, 14% do valor em aberto, estão em negócios com nota abaixo de 60.** Eu não usaria esse valor em uma previsão sem revisar.
 - **Cada time falha por um motivo diferente.** Cobrar "preencham o CRM" de todos não resolveria nenhum.
 - **Evidência é a primeira correção:** sozinha, faria o índice subir 7 pontos.
 
 ![Índice por time](imagens/indice-por-time.svg)
 
 ![Ganho por critério](imagens/ganho-por-criterio.svg)
+
+## Resultado na vida real
+
+Criei um indicador próprio de saúde de uso do CRM que foi aplicado a **6 times**, entre comercial e operações. Critérios, pesos e números desta página são outros, inventados para o exemplo.
 
 ## Como a nota é formada
 
